@@ -11,6 +11,7 @@ Token Feedback Hub is a Base Mini App that allows communities to submit, organiz
 - **Structured Feedback Submission**: Guided forms that prompt users for specific details about their feedback
 - **Centralized Feedback Hub**: Browse and filter all submitted feedback in one place
 - **Community Voting & Upvoting**: Users can upvote feedback to help prioritize the most important ideas
+- **X402 Payment Integration**: Seamless USDC payments on Base using x402 protocol with wagmi wallet client
 
 ## Tech Stack
 
@@ -28,9 +29,15 @@ Token Feedback Hub is a Base Mini App that allows communities to submit, organiz
    ```
 
 2. **Set up environment variables**:
-   Copy `.env.local` and add your API keys:
+   Copy `.env.local.example` to `.env.local` and add your API keys:
    ```bash
-   NEXT_PUBLIC_ONCHAINKIT_API_KEY=your_api_key
+   cp .env.local.example .env.local
+   ```
+   
+   Then edit `.env.local` with your keys:
+   ```bash
+   NEXT_PUBLIC_ONCHAINKIT_API_KEY=your_onchainkit_api_key
+   NEXT_PUBLIC_X402_API_URL=https://api.x402.com
    ```
 
 3. **Run the development server**:
@@ -53,11 +60,16 @@ Token Feedback Hub is a Base Mini App that allows communities to submit, organiz
 │   ├── FrameHeader.tsx    # App header with wallet connection
 │   ├── FeedbackForm.tsx   # Feedback submission form
 │   ├── FeedbackList.tsx   # List of feedback items
-│   └── FeedbackListItem.tsx # Individual feedback item
+│   ├── FeedbackListItem.tsx # Individual feedback item
+│   └── PaymentFlow.tsx    # X402 payment integration component
 ├── lib/                   # Utilities and types
 │   ├── types.ts          # TypeScript interfaces
 │   ├── utils.ts          # Utility functions
-│   └── mock-data.ts      # Mock data for development
+│   ├── mock-data.ts      # Mock data for development
+│   └── payments/         # X402 payment integration
+│       ├── x402-service.ts # X402 payment service
+│       ├── use-x402-payments.ts # React hook for payments
+│       └── test-x402-integration.ts # Integration tests
 └── public/               # Static assets
 ```
 
@@ -84,6 +96,49 @@ Token Feedback Hub is a Base Mini App that allows communities to submit, organiz
 - `feedbackId`: Associated feedback
 - `userId`: User who voted
 - `createdAt`: Vote timestamp
+
+## X402 Payment Integration
+
+The app includes a complete X402 payment flow implementation:
+
+### Features
+- **USDC Payments on Base**: Native USDC token support on Base network
+- **Wagmi Integration**: Uses `useWalletClient` hook for wallet connectivity
+- **Transaction Verification**: Automatic payment confirmation and verification
+- **Error Handling**: Comprehensive error handling for failed transactions
+- **Balance Checking**: Real-time USDC balance display
+- **Payment History**: Transaction history tracking
+- **Gas Estimation**: Upfront gas fee estimation
+
+### Usage
+```typescript
+import { useX402Payments } from '@/lib/payments/use-x402-payments';
+
+function PaymentComponent() {
+  const { initiatePayment, isProcessing, error } = useX402Payments();
+  
+  const handlePayment = async () => {
+    const result = await initiatePayment({
+      amount: '1.50',
+      recipient: '0x742d35Cc6634C0532925a3b8D4C9db96C4b4d8b6',
+      description: 'Payment for feedback submission'
+    });
+    
+    if (result.success) {
+      console.log('Payment successful:', result.transactionHash);
+    }
+  };
+}
+```
+
+### Testing
+Run the integration tests to verify the x402 flow:
+```typescript
+import { runX402Tests } from '@/lib/payments/test-x402-integration';
+
+// Run comprehensive tests
+const results = await runX402Tests(walletClient, userAddress);
+```
 
 ## Design System
 
