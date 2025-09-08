@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: hsl(210, 100%, 50%);
+    --accent: hsl(130, 70%, 45%);
+    --bg: hsl(210, 35%, 95%);
+    --surface: hsl(210, 35%, 100%);
+  }
+  
+  * {
+    @apply border-gray-200;
+  }
+  
+  body {
+    @apply bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 text-gray-900;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white bg-opacity-90 backdrop-blur-sm border border-white border-opacity-20 shadow-card;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-white px-4 py-2 rounded-md font-medium hover:bg-blue-600 transition-all duration-200 shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-200 text-gray-900 px-4 py-2 rounded-md font-medium hover:bg-gray-300 transition-all duration-200;
+  }
+  
+  .feedback-card {
+    @apply glass-card p-4 rounded-lg hover:bg-opacity-95 transition-all duration-200;
+  }
+  
+  .upvote-btn {
+    @apply flex items-center gap-2 px-3 py-1 rounded-full bg-gray-100 hover:bg-accent hover:text-white transition-all duration-200 text-sm font-medium;
+  }
+  
+  .upvote-btn.active {
+    @apply bg-accent text-white;
+  }
+}
