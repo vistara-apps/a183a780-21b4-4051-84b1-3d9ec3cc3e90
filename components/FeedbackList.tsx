@@ -1,10 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { FeedbackListItem } from './FeedbackListItem';
+import { SearchAndFilter, FilterState } from './SearchAndFilter';
+import { FeedbackCardSkeleton, EmptyState } from './LoadingStates';
 import { Feedback } from '@/lib/types';
 import { mockFeedback } from '@/lib/mock-data';
-import { Loader2, Filter } from 'lucide-react';
 
 interface FeedbackListProps {
   onUpvote?: (feedbackId: string) => void;
@@ -13,7 +14,13 @@ interface FeedbackListProps {
 export function FeedbackList({ onUpvote }: FeedbackListProps) {
   const [feedback, setFeedback] = useState<Feedback[]>([]);
   const [loading, setLoading] = useState(true);
-  const [sortBy, setSortBy] = useState<'recent' | 'popular'>('recent');
+  const [filters, setFilters] = useState<FilterState>({
+    search: '',
+    category: '',
+    status: '',
+    priority: '',
+    sortBy: 'recent'
+  });
 
   useEffect(() => {
     // Simulate API call
@@ -45,52 +52,99 @@ export function FeedbackList({ onUpvote }: FeedbackListProps) {
     }
   };
 
-  const sortedFeedback = [...feedback].sort((a, b) => {
-    if (sortBy === 'popular') {
-      return b.upvotes - a.upvotes;
+  // Filter and sort feedback
+  const filteredAndSortedFeedback = useMemo(() => {
+    let filtered = [...feedback];
+
+    // Apply search filter
+    if (filters.search) {
+      const searchLower = filters.search.toLowerCase();
+      filtered = filtered.filter(item =>
+        item.title.toLowerCase().includes(searchLower) ||
+        item.description.toLowerCase().includes(searchLower) ||
+        item.proposedSolution.toLowerCase().includes(searchLower) ||
+        item.tags?.some(tag => tag.toLowerCase().includes(searchLower))
+      );
     }
-    return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
-  });
+
+    // Apply category filter
+    if (filters.category) {
+      filtered = filtered.filter(item => item.category === filters.category);
+    }
+
+    // Apply status filter
+    if (filters.status) {
+      filtered = filtered.filter(item => item.status === filters.status);
+    }
+
+    // Apply priority filter
+    if (filters.priority) {
+      filtered = filtered.filter(item => item.priority === filters.priority);
+    }
+
+    // Apply sorting
+    filtered.sort((a, b) => {
+      switch (filters.sortBy) {
+        case 'popular':
+          return b.upvotes - a.upvotes;
+        case 'priority':
+          const priorityOrder = { high: 3, medium: 2, low: 1 };
+          const aPriority = priorityOrder[a.priority as keyof typeof priorityOrder] || 0;
+          const bPriority = priorityOrder[b.priority as keyof typeof priorityOrder] || 0;
+          return bPriority - aPriority;
+        case 'recent':
+        default:
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+      }
+    });
+
+    return filtered;
+  }, [feedback, filters]);
 
   if (loading) {
     return (
-      <div className="glass-card p-8 rounded-lg">
-        <div className="flex items-center justify-center">
-          <Loader2 className="w-6 h-6 animate-spin text-primary" />
-          <span className="ml-2 text-gray-600">Loading feedback...</span>
+      <div className="space-y-4">
+        {/* Loading skeleton for search/filter */}
+        <div className="glass-card p-4 rounded-lg">
+          <div className="space-y-4">
+            <div className="h-10 bg-gray-200 rounded-lg animate-pulse" />
+            <div className="flex gap-3">
+              <div className="h-8 w-20 bg-gray-200 rounded-lg animate-pulse" />
+              <div className="h-8 w-32 bg-gray-200 rounded-lg animate-pulse" />
+            </div>
+          </div>
         </div>
+        
+        {/* Loading skeletons for feedback cards */}
+        {[...Array(3)].map((_, index) => (
+          <FeedbackCardSkeleton key={index} />
+        ))}
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      {/* Filter Controls */}
-      <div className="glass-card p-4 rounded-lg">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-gray-900">Community Feedback</h2>
-          <div className="flex items-center gap-2">
-            <Filter className="w-4 h-4 text-gray-500" />
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as 'recent' | 'popular')}
-              className="text-sm border border-gray-300 rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-            >
-              <option value="recent">Most Recent</option>
-              <option value="popular">Most Popular</option>
-            </select>
-          </div>
-        </div>
-      </div>
+      {/* Search and Filter */}
+      <SearchAndFilter
+        filters={filters}
+        onFiltersChange={setFilters}
+        resultCount={filteredAndSortedFeedback.length}
+      />
 
       {/* Feedback Items */}
       <div className="space-y-4">
-        {sortedFeedback.length === 0 ? (
-          <div className="glass-card p-8 rounded-lg text-center">
-            <p className="text-gray-600">No feedback submitted yet. Be the first to share your ideas!</p>
-          </div>
+        {filteredAndSortedFeedback.length === 0 ? (
+          <EmptyState
+            title={feedback.length === 0 ? "No feedback yet" : "No matches found"}
+            description={
+              feedback.length === 0 
+                ? "No feedback submitted yet. Be the first to share your ideas!"
+                : "No feedback matches your current filters. Try adjusting your search criteria."
+            }
+          />
         ) : (
-          sortedFeedback.map((item) => (
+          filteredAndSortedFeedback.map((item) => (
             <FeedbackListItem
               key={item.feedbackId}
               feedback={item}

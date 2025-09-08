@@ -5,6 +5,7 @@ import { useMiniKit } from '@coinbase/onchainkit/minikit';
 import { FrameHeader } from '@/components/FrameHeader';
 import { FeedbackForm } from '@/components/FeedbackForm';
 import { FeedbackList } from '@/components/FeedbackList';
+import { StatsCard } from '@/components/StatsCard';
 import { CreateFeedbackData } from '@/lib/types';
 import { generateId } from '@/lib/utils';
 
@@ -36,19 +37,13 @@ export default function HomePage() {
       <div className="max-w-2xl mx-auto">
         <FrameHeader />
         
-        {/* Stats */}
-        <div className="glass-card p-4 rounded-lg mb-6">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="text-center">
-              <div className="text-2xl font-bold text-primary">{feedbackCount}</div>
-              <div className="text-sm text-gray-600">Total Feedback</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-accent">24</div>
-              <div className="text-sm text-gray-600">Active Discussions</div>
-            </div>
-          </div>
-        </div>
+        {/* Enhanced Stats */}
+        <StatsCard
+          totalFeedback={feedbackCount}
+          activeDiscussions={24}
+          resolvedCount={8}
+          avgResponseTime={2.5}
+        />
 
         {/* Feedback Form */}
         <div className="mb-6">

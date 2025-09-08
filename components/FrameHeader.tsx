@@ -10,10 +10,13 @@ interface FrameHeaderProps {
 
 export function FrameHeader({ title = 'Token Feedback Hub', variant = 'default' }: FrameHeaderProps) {
   return (
-    <header className="glass-card p-4 rounded-lg mb-6">
+    <header className="glass-card p-4 rounded-lg mb-6" role="banner">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+          <div 
+            className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center"
+            aria-hidden="true"
+          >
             <span className="text-white font-bold text-lg">T</span>
           </div>
           <div>

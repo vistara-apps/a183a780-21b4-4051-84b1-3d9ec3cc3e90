@@ -97,9 +97,10 @@ export function FeedbackForm({ variant = 'compact', onSubmit, onCancel }: Feedba
             id="title"
             value={formData.title}
             onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+            className="form-input"
             placeholder="Brief title for your feedback"
             required
+            autoComplete="off"
           />
         </div>
 
@@ -112,7 +113,7 @@ export function FeedbackForm({ variant = 'compact', onSubmit, onCancel }: Feedba
             value={formData.description}
             onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
             rows={3}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none"
+            className="form-textarea"
             placeholder="Describe the issue or idea in detail"
             required
           />
@@ -127,7 +128,7 @@ export function FeedbackForm({ variant = 'compact', onSubmit, onCancel }: Feedba
             value={formData.proposedSolution}
             onChange={(e) => setFormData(prev => ({ ...prev, proposedSolution: e.target.value }))}
             rows={2}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none"
+            className="form-textarea"
             placeholder="How would you solve this?"
           />
         </div>
@@ -141,7 +142,7 @@ export function FeedbackForm({ variant = 'compact', onSubmit, onCancel }: Feedba
             value={formData.impact}
             onChange={(e) => setFormData(prev => ({ ...prev, impact: e.target.value }))}
             rows={2}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none"
+            className="form-textarea"
             placeholder="What impact would this have?"
           />
         </div>
