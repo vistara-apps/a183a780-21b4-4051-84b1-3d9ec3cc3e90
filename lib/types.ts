@@ -11,6 +11,10 @@ export interface Feedback {
   updatedAt: string;
   user?: User;
   hasUserVoted?: boolean;
+  priority?: 'high' | 'medium' | 'low';
+  status?: 'new' | 'in-progress' | 'resolved' | 'closed';
+  category?: 'bug' | 'feature' | 'improvement' | 'question';
+  tags?: string[];
 }
 
 export interface User {

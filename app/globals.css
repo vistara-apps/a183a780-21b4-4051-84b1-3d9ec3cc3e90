@@ -23,26 +23,63 @@
 
 @layer components {
   .glass-card {
-    @apply bg-white bg-opacity-90 backdrop-blur-sm border border-white border-opacity-20 shadow-card;
+    @apply bg-white bg-opacity-90 backdrop-blur-sm border border-white border-opacity-20 shadow-lg hover:shadow-xl transition-all duration-300;
   }
   
   .btn-primary {
-    @apply bg-primary text-white px-4 py-2 rounded-md font-medium hover:bg-blue-600 transition-all duration-200 shadow-lg hover:shadow-xl;
+    @apply bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-600 active:bg-blue-700 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 active:translate-y-0;
   }
   
   .btn-secondary {
-    @apply bg-gray-200 text-gray-900 px-4 py-2 rounded-md font-medium hover:bg-gray-300 transition-all duration-200;
+    @apply bg-gray-200 text-gray-900 px-4 py-2 rounded-lg font-medium hover:bg-gray-300 active:bg-gray-400 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0;
   }
   
   .feedback-card {
-    @apply glass-card p-4 rounded-lg hover:bg-opacity-95 transition-all duration-200;
+    @apply glass-card p-5 rounded-xl hover:bg-opacity-95 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1;
   }
   
   .upvote-btn {
-    @apply flex items-center gap-2 px-3 py-1 rounded-full bg-gray-100 hover:bg-accent hover:text-white transition-all duration-200 text-sm font-medium;
+    @apply flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-100 hover:bg-accent hover:text-white transition-all duration-200 text-sm font-medium transform hover:scale-105 active:scale-95;
   }
   
   .upvote-btn.active {
-    @apply bg-accent text-white;
+    @apply bg-accent text-white shadow-md;
+  }
+
+  /* Enhanced form inputs */
+  .form-input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-200 hover:border-gray-400;
+  }
+
+  .form-textarea {
+    @apply form-input resize-none;
+  }
+
+  /* Loading animations */
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded;
+  }
+
+  /* Smooth transitions for all interactive elements */
+  button, input, select, textarea {
+    @apply transition-all duration-200;
+  }
+
+  /* Focus styles for accessibility */
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full hover:bg-gray-400;
   }
 }
