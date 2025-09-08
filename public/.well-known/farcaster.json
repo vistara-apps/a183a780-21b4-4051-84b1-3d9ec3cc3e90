@@ -1,0 +1,30 @@
+{
+  "accountAssociation": {
+    "header": "",
+    "payload": "",
+    "signature": ""
+  },
+  "frame": {
+    "version": "1",
+    "name": "Token Feedback Hub",
+    "subtitle": "Built with Zara",
+    "description": "Token Feedback Hub is a Base Mini App built with Zara.",
+    "iconUrl": "https://0co.to/images/zara-2.png",
+    "homeUrl": "https://a183a78021b4405184b13d9ec3cc3e90-832u.vercel.app",
+    "splashImageUrl": "https://a183a78021b4405184b13d9ec3cc3e90-832u.vercel.app/splash.png",
+    "splashBackgroundColor": "#000000",
+    "heroImageUrl": "https://a183a78021b4405184b13d9ec3cc3e90-832u.vercel.app/image.png",
+    "tagline": "Token Feedback Hub",
+    "screenshotUrls": [
+      "https://a183a78021b4405184b13d9ec3cc3e90-832u.vercel.app/screenshot.png",
+      "https://a183a78021b4405184b13d9ec3cc3e90-832u.vercel.app/screenshot.png"
+    ],
+    "primaryCategory": "social",
+    "tags": [
+      "base",
+      "miniapp",
+      "onchainkit"
+    ],
+    "webhookUrl": "https://a183a78021b4405184b13d9ec3cc3e90-832u.vercel.app/api/webhook"
+  }
+}
