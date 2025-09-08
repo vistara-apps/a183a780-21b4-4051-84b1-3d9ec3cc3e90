@@ -5,6 +5,7 @@ import { useMiniKit } from '@coinbase/onchainkit/minikit';
 import { FrameHeader } from '@/components/FrameHeader';
 import { FeedbackForm } from '@/components/FeedbackForm';
 import { FeedbackList } from '@/components/FeedbackList';
+import { PaymentFlow } from '@/components/PaymentFlow';
 import { CreateFeedbackData } from '@/lib/types';
 import { generateId } from '@/lib/utils';
 
@@ -31,6 +32,16 @@ export default function HomePage() {
     // For now, we'll just log it
   };
 
+  const handlePaymentSuccess = (transactionHash: string) => {
+    console.log('Payment successful:', transactionHash);
+    // Here you could update UI, show success message, etc.
+  };
+
+  const handlePaymentError = (error: string) => {
+    console.error('Payment failed:', error);
+    // Here you could show error message, retry options, etc.
+  };
+
   return (
     <div className="min-h-screen p-4">
       <div className="max-w-2xl mx-auto">
@@ -48,6 +59,15 @@ export default function HomePage() {
               <div className="text-sm text-gray-600">Active Discussions</div>
             </div>
           </div>
+        </div>
+
+        {/* X402 Payment Flow Demo */}
+        <div className="mb-6">
+          <PaymentFlow
+            onPaymentSuccess={handlePaymentSuccess}
+            onPaymentError={handlePaymentError}
+            defaultAmount="0.50"
+          />
         </div>
 
         {/* Feedback Form */}
